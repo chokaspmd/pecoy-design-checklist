@@ -1,0 +1,1272 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Design Intake Checklist — Earth Basics | Chokas PMD</title>
+<style>
+  /* ===== RESET & BASE ===== */
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  :root {
+    --navy: #1B3A5C;
+    --navy-light: #244D7A;
+    --accent: #2E75B6;
+    --accent-light: #4A9AD9;
+    --steel: #6B7B8D;
+    --concrete: #F2F2F2;
+    --concrete-dark: #E0E0E0;
+    --white: #FFFFFF;
+    --text: #2C3E50;
+    --text-light: #5A6C7E;
+    --success: #27AE60;
+    --warning: #F39C12;
+    --glass: rgba(255,255,255,0.92);
+    --shadow: 0 4px 24px rgba(27,58,92,0.10);
+    --shadow-lg: 0 8px 40px rgba(27,58,92,0.15);
+    --radius: 12px;
+    --radius-sm: 8px;
+    --transition: 0.25s cubic-bezier(0.4, 0, 0.2, 1);
+  }
+
+  html { scroll-behavior: smooth; font-size: 16px; }
+
+  body {
+    font-family: 'Segoe UI', -apple-system, BlinkMacSystemFont, sans-serif;
+    background: var(--concrete);
+    color: var(--text);
+    line-height: 1.6;
+    min-height: 100vh;
+  }
+
+  /* ===== HEADER ===== */
+  .header {
+    background: linear-gradient(135deg, var(--navy) 0%, var(--navy-light) 100%);
+    color: var(--white);
+    padding: 0;
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    box-shadow: 0 2px 20px rgba(0,0,0,0.2);
+  }
+  .header-inner {
+    max-width: 900px;
+    margin: 0 auto;
+    padding: 1.5rem 2rem;
+  }
+  .header-brand {
+    font-size: 0.75rem;
+    text-transform: uppercase;
+    letter-spacing: 3px;
+    opacity: 0.7;
+    margin-bottom: 0.25rem;
+  }
+  .header-title {
+    font-size: 1.5rem;
+    font-weight: 700;
+    letter-spacing: -0.5px;
+  }
+  .header-subtitle {
+    font-size: 0.9rem;
+    opacity: 0.8;
+    margin-top: 0.15rem;
+  }
+
+  /* Progress bar */
+  .progress-bar {
+    background: rgba(255,255,255,0.15);
+    height: 4px;
+    width: 100%;
+  }
+  .progress-fill {
+    background: linear-gradient(90deg, var(--accent-light), #60C4F7);
+    height: 100%;
+    width: 0%;
+    transition: width 0.5s ease;
+    border-radius: 0 2px 2px 0;
+  }
+  .progress-info {
+    max-width: 900px;
+    margin: 0 auto;
+    padding: 0.4rem 2rem;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    font-size: 0.75rem;
+    opacity: 0.8;
+  }
+
+  /* ===== NAV SIDEBAR (desktop) ===== */
+  .nav-sidebar {
+    position: fixed;
+    left: 0;
+    top: 50%;
+    transform: translateY(-50%);
+    z-index: 90;
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+    padding: 0.5rem;
+  }
+  .nav-dot {
+    width: 10px;
+    height: 10px;
+    border-radius: 50%;
+    background: var(--concrete-dark);
+    border: 2px solid var(--steel);
+    cursor: pointer;
+    transition: var(--transition);
+    position: relative;
+  }
+  .nav-dot:hover, .nav-dot.active {
+    background: var(--accent);
+    border-color: var(--accent);
+    transform: scale(1.3);
+  }
+  .nav-dot::after {
+    content: attr(data-label);
+    position: absolute;
+    left: 20px;
+    top: 50%;
+    transform: translateY(-50%);
+    background: var(--navy);
+    color: var(--white);
+    padding: 4px 10px;
+    border-radius: 4px;
+    font-size: 0.7rem;
+    white-space: nowrap;
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity 0.2s;
+  }
+  .nav-dot:hover::after { opacity: 1; }
+
+  @media (max-width: 1100px) { .nav-sidebar { display: none; } }
+
+  /* ===== MAIN CONTENT ===== */
+  .main {
+    max-width: 900px;
+    margin: 0 auto;
+    padding: 2rem;
+  }
+
+  /* ===== PROJECT INFO CARD ===== */
+  .info-card {
+    background: var(--white);
+    border-radius: var(--radius);
+    box-shadow: var(--shadow);
+    padding: 2rem;
+    margin-bottom: 2rem;
+    border-left: 5px solid var(--accent);
+  }
+  .info-card h2 {
+    font-size: 1.1rem;
+    color: var(--navy);
+    margin-bottom: 1rem;
+  }
+  .info-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 0.75rem;
+  }
+  .info-item { font-size: 0.9rem; }
+  .info-item strong { color: var(--navy); }
+  .info-item span { color: var(--text-light); }
+
+  .features-bar {
+    margin-top: 1.25rem;
+    padding-top: 1rem;
+    border-top: 1px solid var(--concrete);
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem;
+  }
+  .feature-tag {
+    background: linear-gradient(135deg, var(--accent), var(--navy-light));
+    color: var(--white);
+    padding: 0.3rem 0.8rem;
+    border-radius: 20px;
+    font-size: 0.75rem;
+    font-weight: 600;
+    letter-spacing: 0.5px;
+  }
+
+  /* ===== SECTIONS ===== */
+  .section {
+    background: var(--white);
+    border-radius: var(--radius);
+    box-shadow: var(--shadow);
+    margin-bottom: 1.5rem;
+    overflow: hidden;
+    transition: var(--transition);
+  }
+  .section:hover { box-shadow: var(--shadow-lg); }
+
+  .section-header {
+    background: linear-gradient(135deg, var(--navy) 0%, var(--navy-light) 100%);
+    color: var(--white);
+    padding: 1rem 1.5rem;
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+    cursor: pointer;
+    user-select: none;
+    transition: var(--transition);
+  }
+  .section-header:hover { filter: brightness(1.1); }
+
+  .section-number {
+    background: rgba(255,255,255,0.2);
+    width: 32px;
+    height: 32px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-weight: 700;
+    font-size: 0.85rem;
+    flex-shrink: 0;
+  }
+  .section-title { font-size: 1rem; font-weight: 600; letter-spacing: 0.5px; flex: 1; }
+  .section-status {
+    font-size: 0.7rem;
+    padding: 0.2rem 0.6rem;
+    border-radius: 10px;
+    background: rgba(255,255,255,0.15);
+    white-space: nowrap;
+  }
+  .section-status.has-answers { background: rgba(39,174,96,0.3); }
+
+  .section-chevron {
+    transition: transform 0.3s;
+    width: 20px;
+    height: 20px;
+  }
+  .section.collapsed .section-chevron { transform: rotate(-90deg); }
+  .section-body {
+    padding: 1.5rem;
+    display: block;
+  }
+  .section.collapsed .section-body { display: none; }
+
+  /* ===== FORM FIELDS ===== */
+  .field {
+    margin-bottom: 1.5rem;
+    padding-bottom: 1.5rem;
+    border-bottom: 1px solid var(--concrete);
+  }
+  .field:last-child { border-bottom: none; margin-bottom: 0; padding-bottom: 0; }
+
+  .field-label {
+    font-weight: 600;
+    color: var(--navy);
+    margin-bottom: 0.25rem;
+    font-size: 0.95rem;
+  }
+  .field-hint {
+    font-size: 0.8rem;
+    color: var(--text-light);
+    margin-bottom: 0.75rem;
+    font-style: italic;
+  }
+
+  /* Text inputs & textareas */
+  input[type="text"], input[type="email"], input[type="number"], input[type="date"],
+  textarea, select {
+    width: 100%;
+    padding: 0.7rem 1rem;
+    border: 2px solid var(--concrete-dark);
+    border-radius: var(--radius-sm);
+    font-size: 0.9rem;
+    font-family: inherit;
+    color: var(--text);
+    background: var(--white);
+    transition: var(--transition);
+    outline: none;
+  }
+  input:focus, textarea:focus, select:focus {
+    border-color: var(--accent);
+    box-shadow: 0 0 0 3px rgba(46,117,182,0.12);
+  }
+  textarea { resize: vertical; min-height: 80px; }
+
+  /* Checkbox groups */
+  .checkbox-group {
+    display: flex;
+    flex-direction: column;
+    gap: 0.5rem;
+  }
+  .checkbox-item {
+    display: flex;
+    align-items: flex-start;
+    gap: 0.6rem;
+    padding: 0.5rem 0.75rem;
+    border-radius: var(--radius-sm);
+    cursor: pointer;
+    transition: var(--transition);
+  }
+  .checkbox-item:hover { background: var(--concrete); }
+
+  .checkbox-item input[type="checkbox"] {
+    appearance: none;
+    -webkit-appearance: none;
+    width: 20px;
+    height: 20px;
+    min-width: 20px;
+    border: 2px solid var(--concrete-dark);
+    border-radius: 4px;
+    cursor: pointer;
+    transition: var(--transition);
+    position: relative;
+    margin-top: 1px;
+  }
+  .checkbox-item input[type="checkbox"]:checked {
+    background: var(--accent);
+    border-color: var(--accent);
+  }
+  .checkbox-item input[type="checkbox"]:checked::after {
+    content: '';
+    position: absolute;
+    left: 5px; top: 1px;
+    width: 6px; height: 11px;
+    border: solid white; border-width: 0 2px 2px 0;
+    transform: rotate(45deg);
+  }
+  .checkbox-item label {
+    cursor: pointer;
+    font-size: 0.9rem;
+    line-height: 1.4;
+  }
+
+  /* Other input within checkbox groups */
+  .other-input {
+    margin-top: 0.25rem;
+    margin-left: 2rem;
+  }
+  .other-input input {
+    width: calc(100% - 2rem);
+    padding: 0.4rem 0.75rem;
+    font-size: 0.85rem;
+  }
+
+  /* ===== SUBMIT SECTION ===== */
+  .submit-section {
+    background: var(--white);
+    border-radius: var(--radius);
+    box-shadow: var(--shadow);
+    padding: 2rem;
+    margin-top: 2rem;
+    text-align: center;
+  }
+  .submit-section h3 {
+    color: var(--navy);
+    margin-bottom: 0.5rem;
+  }
+  .submit-section p {
+    color: var(--text-light);
+    font-size: 0.9rem;
+    margin-bottom: 1.5rem;
+  }
+
+  .btn-row { display: flex; gap: 1rem; justify-content: center; flex-wrap: wrap; }
+
+  .btn {
+    padding: 0.8rem 2rem;
+    border: none;
+    border-radius: var(--radius-sm);
+    font-size: 1rem;
+    font-weight: 600;
+    cursor: pointer;
+    transition: var(--transition);
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    font-family: inherit;
+  }
+  .btn-primary {
+    background: linear-gradient(135deg, var(--accent) 0%, var(--navy) 100%);
+    color: var(--white);
+  }
+  .btn-primary:hover { transform: translateY(-2px); box-shadow: var(--shadow-lg); }
+  .btn-secondary {
+    background: var(--concrete);
+    color: var(--navy);
+    border: 2px solid var(--concrete-dark);
+  }
+  .btn-secondary:hover { background: var(--concrete-dark); }
+
+  .btn svg { width: 18px; height: 18px; }
+
+  /* ===== FOOTER ===== */
+  .footer {
+    text-align: center;
+    padding: 2rem;
+    color: var(--text-light);
+    font-size: 0.8rem;
+  }
+  .footer a { color: var(--accent); text-decoration: none; }
+
+  /* ===== TOAST ===== */
+  .toast {
+    position: fixed;
+    bottom: 2rem;
+    right: 2rem;
+    background: var(--navy);
+    color: var(--white);
+    padding: 1rem 1.5rem;
+    border-radius: var(--radius-sm);
+    box-shadow: var(--shadow-lg);
+    font-size: 0.9rem;
+    opacity: 0;
+    transform: translateY(20px);
+    transition: var(--transition);
+    z-index: 200;
+    pointer-events: none;
+  }
+  .toast.show { opacity: 1; transform: translateY(0); pointer-events: auto; }
+  .toast.success { border-left: 4px solid var(--success); }
+
+  /* ===== SAVED INDICATOR ===== */
+  .save-indicator {
+    position: fixed;
+    bottom: 2rem;
+    left: 2rem;
+    font-size: 0.75rem;
+    color: var(--steel);
+    opacity: 0;
+    transition: opacity 0.3s;
+    z-index: 200;
+  }
+  .save-indicator.visible { opacity: 1; }
+
+  /* ===== RESPONSIVE ===== */
+  @media (max-width: 640px) {
+    .main { padding: 1rem; }
+    .info-grid { grid-template-columns: 1fr; }
+    .header-inner { padding: 1rem 1.25rem; }
+    .header-title { font-size: 1.2rem; }
+    .section-body { padding: 1rem; }
+    .btn-row { flex-direction: column; }
+    .btn { width: 100%; justify-content: center; }
+  }
+
+  /* ===== PRINT ===== */
+  @media print {
+    .header { position: static; }
+    .nav-sidebar, .progress-bar, .progress-info, .submit-section, .save-indicator, .toast { display: none !important; }
+    .section.collapsed .section-body { display: block !important; }
+    .section { break-inside: avoid; box-shadow: none; border: 1px solid #ddd; }
+  }
+</style>
+</head>
+<body>
+
+<!-- HEADER -->
+<header class="header">
+  <div class="header-inner">
+    <div class="header-brand">Chokas PMD Group LLC</div>
+    <div class="header-title">Commercial Office Building — Design Intake Checklist</div>
+    <div class="header-subtitle">Earth Basics — Robert PeCoy | Grand Prairie, TX</div>
+  </div>
+  <div class="progress-bar"><div class="progress-fill" id="progressFill"></div></div>
+  <div class="progress-info">
+    <span id="progressText">0% Complete</span>
+    <span id="autoSaveText">Auto-saved locally</span>
+  </div>
+</header>
+
+<!-- NAV DOTS -->
+<nav class="nav-sidebar" id="navSidebar"></nav>
+
+<!-- MAIN -->
+<main class="main">
+
+  <!-- PROJECT INFO -->
+  <div class="info-card">
+    <h2>Project Overview</h2>
+    <div class="info-grid">
+      <div class="info-item"><strong>Client:</strong> <span>Robert PeCoy — Earth Basics</span></div>
+      <div class="info-item"><strong>Location:</strong> <span>Grand Prairie, TX</span></div>
+      <div class="info-item"><strong>Building Type:</strong> <span>Commercial Office (2-Story)</span></div>
+      <div class="info-item"><strong>Target Size:</strong> <span>5,000 – 6,000 SF</span></div>
+      <div class="info-item"><strong>Design Style:</strong> <span>Modern Industrial</span></div>
+      <div class="info-item"><strong>Developer:</strong> <span>Angelo Chokas — Chokas PMD</span></div>
+    </div>
+    <div class="features-bar">
+      <span class="feature-tag">Glass 2nd Floor</span>
+      <span class="feature-tag">Outdoor Seating</span>
+      <span class="feature-tag">Collaborative Workspace</span>
+      <span class="feature-tag">Modern + Industrial</span>
+    </div>
+  </div>
+
+  <form id="checklist">
+
+  <!-- SECTION 1: BUILDING PROGRAM -->
+  <div class="section" id="sec-1" data-section="1">
+    <div class="section-header" onclick="toggleSection(this)">
+      <div class="section-number">1</div>
+      <div class="section-title">Building Program & Space Requirements</div>
+      <span class="section-status" id="status-1">0 answered</span>
+      <svg class="section-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 9l6 6 6-6"/></svg>
+    </div>
+    <div class="section-body">
+      <div class="field">
+        <div class="field-label">1.1 Total building square footage desired?</div>
+        <div class="field-hint">Current target: 5,000–6,000 SF. Any flexibility on this range?</div>
+        <textarea name="q1_1" rows="2" placeholder="e.g., 5,500 SF ideal, flexible up to 6,500 SF if budget allows..."></textarea>
+      </div>
+      <div class="field">
+        <div class="field-label">1.2 How many floors / stories?</div>
+        <div class="field-hint">Currently envisioning 2 stories. Confirm or adjust.</div>
+        <input type="text" name="q1_2" placeholder="e.g., 2 stories confirmed">
+      </div>
+      <div class="field">
+        <div class="field-label">1.3 How many total employees will the building need to house?</div>
+        <div class="field-hint">Include current headcount and anticipated growth over 3–5 years.</div>
+        <textarea name="q1_3" rows="2" placeholder="e.g., Currently 12 employees, expect to grow to 20 within 3 years..."></textarea>
+      </div>
+      <div class="field">
+        <div class="field-label">1.4 How many private offices are needed?</div>
+        <div class="field-hint">List who needs a private office and approximate size preferences.</div>
+        <textarea name="q1_4" rows="3" placeholder="e.g., 3 private offices — CEO (200 SF), VP (150 SF), Manager (120 SF)..."></textarea>
+      </div>
+      <div class="field">
+        <div class="field-label">1.5 How many open/collaborative workstations?</div>
+        <div class="field-hint">Desks, hot-desking areas, or shared workspaces.</div>
+        <textarea name="q1_5" rows="2" placeholder="e.g., 8–10 open workstations in a bullpen-style layout..."></textarea>
+      </div>
+      <div class="field">
+        <div class="field-label">1.6 Conference / meeting rooms — how many and what sizes?</div>
+        <div class="field-hint">e.g., 1 large boardroom (12+ people), 2 small huddle rooms (4–6 people)</div>
+        <textarea name="q1_6" rows="3" placeholder="e.g., 1 large conference room for 12, 2 small meeting rooms for 4–6..."></textarea>
+      </div>
+      <div class="field">
+        <div class="field-label">1.7 Do you need a dedicated reception / lobby area?</div>
+        <div class="field-hint">Size, front desk, waiting area, display/branding wall?</div>
+        <textarea name="q1_7" rows="2" placeholder="e.g., Yes — front desk, 4-person waiting area, Earth Basics branding wall..."></textarea>
+      </div>
+      <div class="field">
+        <div class="field-label">1.8 Storage or warehouse space within the building?</div>
+        <div class="field-hint">If Earth Basics needs product/material storage, how much SF?</div>
+        <textarea name="q1_8" rows="2" placeholder="e.g., 500 SF for equipment and supply storage..."></textarea>
+      </div>
+    </div>
+  </div>
+
+  <!-- SECTION 2: CEILING HEIGHTS -->
+  <div class="section" id="sec-2" data-section="2">
+    <div class="section-header" onclick="toggleSection(this)">
+      <div class="section-number">2</div>
+      <div class="section-title">Ceiling Height Requirements</div>
+      <span class="section-status" id="status-2">0 answered</span>
+      <svg class="section-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 9l6 6 6-6"/></svg>
+    </div>
+    <div class="section-body">
+      <div class="field">
+        <div class="field-label">2.1 Preferred ceiling height for first floor?</div>
+        <div class="checkbox-group">
+          <label class="checkbox-item"><input type="checkbox" name="q2_1" value="9 ft (standard commercial)"><label>9 ft (standard commercial)</label></label>
+          <label class="checkbox-item"><input type="checkbox" name="q2_1" value="10 ft"><label>10 ft</label></label>
+          <label class="checkbox-item"><input type="checkbox" name="q2_1" value="12 ft"><label>12 ft</label></label>
+          <label class="checkbox-item"><input type="checkbox" name="q2_1" value="14 ft+ (warehouse / industrial feel)"><label>14 ft+ (warehouse / industrial feel)</label></label>
+          <label class="checkbox-item"><input type="checkbox" name="q2_1" value="Exposed structure / open-to-deck"><label>Exposed structure / open-to-deck (no drop ceiling)</label></label>
+          <label class="checkbox-item"><input type="checkbox" name="q2_1" value="Other"><label>Other</label></label>
+        </div>
+        <div class="other-input"><input type="text" name="q2_1_other" placeholder="If other, specify..."></div>
+      </div>
+      <div class="field">
+        <div class="field-label">2.2 Preferred ceiling height for second floor?</div>
+        <div class="checkbox-group">
+          <label class="checkbox-item"><input type="checkbox" name="q2_2" value="9 ft (standard)"><label>9 ft (standard)</label></label>
+          <label class="checkbox-item"><input type="checkbox" name="q2_2" value="10 ft"><label>10 ft</label></label>
+          <label class="checkbox-item"><input type="checkbox" name="q2_2" value="12 ft"><label>12 ft</label></label>
+          <label class="checkbox-item"><input type="checkbox" name="q2_2" value="Vaulted / open ceiling with exposed ductwork"><label>Vaulted / open ceiling with exposed ductwork</label></label>
+          <label class="checkbox-item"><input type="checkbox" name="q2_2" value="Other"><label>Other</label></label>
+        </div>
+        <div class="other-input"><input type="text" name="q2_2_other" placeholder="If other, specify..."></div>
+      </div>
+      <div class="field">
+        <div class="field-label">2.3 Ceiling finish style?</div>
+        <div class="field-hint">This ties directly to the modern-industrial vision.</div>
+        <div class="checkbox-group">
+          <label class="checkbox-item"><input type="checkbox" name="q2_3" value="Exposed concrete / metal deck"><label>Exposed concrete / metal deck (industrial look)</label></label>
+          <label class="checkbox-item"><input type="checkbox" name="q2_3" value="Exposed ductwork with painted ceiling"><label>Exposed ductwork with painted ceiling</label></label>
+          <label class="checkbox-item"><input type="checkbox" name="q2_3" value="Drop ceiling / acoustic tile"><label>Drop ceiling / acoustic tile (traditional)</label></label>
+          <label class="checkbox-item"><input type="checkbox" name="q2_3" value="Wood plank or wood-look ceiling accents"><label>Wood plank or wood-look ceiling accents</label></label>
+          <label class="checkbox-item"><input type="checkbox" name="q2_3" value="Combination"><label>Combination</label></label>
+        </div>
+        <div class="other-input"><input type="text" name="q2_3_combo" placeholder="If combination, describe..."></div>
+      </div>
+      <div class="field">
+        <div class="field-label">2.4 Any areas requiring different ceiling heights?</div>
+        <div class="field-hint">e.g., lobby double-height, warehouse taller than office areas</div>
+        <textarea name="q2_4" rows="2" placeholder="e.g., Double-height lobby, standard 10 ft for offices..."></textarea>
+      </div>
+    </div>
+  </div>
+
+  <!-- SECTION 3: DESIGN FINISHES -->
+  <div class="section" id="sec-3" data-section="3">
+    <div class="section-header" onclick="toggleSection(this)">
+      <div class="section-number">3</div>
+      <div class="section-title">Design Finishes & Materials</div>
+      <span class="section-status" id="status-3">0 answered</span>
+      <svg class="section-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 9l6 6 6-6"/></svg>
+    </div>
+    <div class="section-body">
+      <div class="field">
+        <div class="field-label">3.1 Exterior cladding / facade materials?</div>
+        <div class="field-hint">Reference the modern + industrial vision.</div>
+        <div class="checkbox-group">
+          <label class="checkbox-item"><input type="checkbox" name="q3_1" value="Metal panel"><label>Metal panel (corrugated, flat, standing seam)</label></label>
+          <label class="checkbox-item"><input type="checkbox" name="q3_1" value="Concrete / tilt-wall"><label>Concrete / tilt-wall</label></label>
+          <label class="checkbox-item"><input type="checkbox" name="q3_1" value="Brick or stone veneer"><label>Brick or stone veneer</label></label>
+          <label class="checkbox-item"><input type="checkbox" name="q3_1" value="Stucco"><label>Stucco</label></label>
+          <label class="checkbox-item"><input type="checkbox" name="q3_1" value="Glass curtain wall (2nd floor)"><label>Glass curtain wall (second floor per vision)</label></label>
+          <label class="checkbox-item"><input type="checkbox" name="q3_1" value="Wood / wood-look accents"><label>Wood / wood-look accents</label></label>
+          <label class="checkbox-item"><input type="checkbox" name="q3_1" value="Combination"><label>Combination</label></label>
+        </div>
+        <div class="other-input"><input type="text" name="q3_1_other" placeholder="If combination, describe..."></div>
+      </div>
+      <div class="field">
+        <div class="field-label">3.2 Interior wall finishes?</div>
+        <div class="checkbox-group">
+          <label class="checkbox-item"><input type="checkbox" name="q3_2" value="Painted drywall"><label>Painted drywall (standard)</label></label>
+          <label class="checkbox-item"><input type="checkbox" name="q3_2" value="Exposed brick or brick veneer"><label>Exposed brick or brick veneer</label></label>
+          <label class="checkbox-item"><input type="checkbox" name="q3_2" value="Exposed concrete"><label>Exposed concrete / industrial</label></label>
+          <label class="checkbox-item"><input type="checkbox" name="q3_2" value="Wood accent walls"><label>Wood accent walls</label></label>
+          <label class="checkbox-item"><input type="checkbox" name="q3_2" value="Glass partition walls"><label>Glass partition walls (for offices / conference rooms)</label></label>
+          <label class="checkbox-item"><input type="checkbox" name="q3_2" value="Metal / steel accents"><label>Metal / steel accents</label></label>
+        </div>
+      </div>
+      <div class="field">
+        <div class="field-label">3.3 Flooring preferences?</div>
+        <div class="checkbox-group">
+          <label class="checkbox-item"><input type="checkbox" name="q3_3" value="Polished concrete"><label>Polished concrete (industrial)</label></label>
+          <label class="checkbox-item"><input type="checkbox" name="q3_3" value="Stained concrete"><label>Stained concrete</label></label>
+          <label class="checkbox-item"><input type="checkbox" name="q3_3" value="Luxury vinyl plank (LVP)"><label>Luxury vinyl plank (LVP)</label></label>
+          <label class="checkbox-item"><input type="checkbox" name="q3_3" value="Carpet tile"><label>Carpet tile (office areas)</label></label>
+          <label class="checkbox-item"><input type="checkbox" name="q3_3" value="Hardwood or engineered wood"><label>Hardwood or engineered wood</label></label>
+          <label class="checkbox-item"><input type="checkbox" name="q3_3" value="Epoxy"><label>Epoxy (warehouse/utility areas)</label></label>
+          <label class="checkbox-item"><input type="checkbox" name="q3_3" value="Tile"><label>Tile (restrooms / kitchen)</label></label>
+          <label class="checkbox-item"><input type="checkbox" name="q3_3" value="Combination by zone"><label>Combination by zone</label></label>
+        </div>
+        <div class="other-input"><input type="text" name="q3_3_other" placeholder="If combination, describe zone plan..."></div>
+      </div>
+      <div class="field">
+        <div class="field-label">3.4 Lighting style?</div>
+        <div class="checkbox-group">
+          <label class="checkbox-item"><input type="checkbox" name="q3_4" value="Industrial pendant lights"><label>Industrial pendant lights</label></label>
+          <label class="checkbox-item"><input type="checkbox" name="q3_4" value="Recessed LED"><label>Recessed LED (clean modern look)</label></label>
+          <label class="checkbox-item"><input type="checkbox" name="q3_4" value="Track lighting"><label>Track lighting</label></label>
+          <label class="checkbox-item"><input type="checkbox" name="q3_4" value="Exposed bulb / Edison-style"><label>Exposed bulb / Edison-style</label></label>
+          <label class="checkbox-item"><input type="checkbox" name="q3_4" value="Natural light priority"><label>Natural light priority (skylights, large windows)</label></label>
+          <label class="checkbox-item"><input type="checkbox" name="q3_4" value="Combination"><label>Combination</label></label>
+        </div>
+      </div>
+      <div class="field">
+        <div class="field-label">3.5 Color palette preferences?</div>
+        <div class="field-hint">Neutral / earth tones? Bold accent colors? Dark moody industrial? Bright and airy?</div>
+        <textarea name="q3_5" rows="3" placeholder="e.g., Neutral base with earth tones — charcoal, warm gray, natural wood, with teal accents..."></textarea>
+      </div>
+      <div class="field">
+        <div class="field-label">3.6 Restroom finish level?</div>
+        <div class="checkbox-group">
+          <label class="checkbox-item"><input type="checkbox" name="q3_6" value="Standard commercial"><label>Standard commercial</label></label>
+          <label class="checkbox-item"><input type="checkbox" name="q3_6" value="Upgraded"><label>Upgraded (designer tile, modern fixtures)</label></label>
+          <label class="checkbox-item"><input type="checkbox" name="q3_6" value="Premium / hospitality-grade"><label>Premium / hospitality-grade</label></label>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- SECTION 4: KITCHEN -->
+  <div class="section" id="sec-4" data-section="4">
+    <div class="section-header" onclick="toggleSection(this)">
+      <div class="section-number">4</div>
+      <div class="section-title">Kitchen & Break Area</div>
+      <span class="section-status" id="status-4">0 answered</span>
+      <svg class="section-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 9l6 6 6-6"/></svg>
+    </div>
+    <div class="section-body">
+      <div class="field">
+        <div class="field-label">4.1 Where do you envision the kitchen / break area?</div>
+        <div class="field-hint">Consider proximity to outdoor seating area and workflow.</div>
+        <div class="checkbox-group">
+          <label class="checkbox-item"><input type="checkbox" name="q4_1" value="1st floor — near entrance"><label>First floor — near entrance / lobby</label></label>
+          <label class="checkbox-item"><input type="checkbox" name="q4_1" value="1st floor — rear"><label>First floor — rear of building</label></label>
+          <label class="checkbox-item"><input type="checkbox" name="q4_1" value="2nd floor — near collab area"><label>Second floor — near collaborative area</label></label>
+          <label class="checkbox-item"><input type="checkbox" name="q4_1" value="2nd floor — adjacent to outdoor seating"><label>Second floor — adjacent to outdoor seating</label></label>
+          <label class="checkbox-item"><input type="checkbox" name="q4_1" value="Central location"><label>Central location accessible from both floors</label></label>
+          <label class="checkbox-item"><input type="checkbox" name="q4_1" value="Other"><label>Other</label></label>
+        </div>
+        <div class="other-input"><input type="text" name="q4_1_other" placeholder="If other, describe..."></div>
+      </div>
+      <div class="field">
+        <div class="field-label">4.2 Kitchen size and features?</div>
+        <div class="checkbox-group">
+          <label class="checkbox-item"><input type="checkbox" name="q4_2" value="Kitchenette"><label>Kitchenette (sink, microwave, mini-fridge, coffee station)</label></label>
+          <label class="checkbox-item"><input type="checkbox" name="q4_2" value="Full kitchen"><label>Full kitchen (full-size appliances, dishwasher, oven)</label></label>
+          <label class="checkbox-item"><input type="checkbox" name="q4_2" value="Bar-style island"><label>Bar-style island / counter seating</label></label>
+          <label class="checkbox-item"><input type="checkbox" name="q4_2" value="Dining area with tables"><label>Dining area with tables</label></label>
+          <label class="checkbox-item"><input type="checkbox" name="q4_2" value="Vending area"><label>Vending area</label></label>
+          <label class="checkbox-item"><input type="checkbox" name="q4_2" value="Pantry / dry storage"><label>Pantry / dry storage</label></label>
+        </div>
+        <div class="other-input"><input type="text" name="q4_2_seats" placeholder="If dining area, how many seats?"></div>
+      </div>
+      <div class="field">
+        <div class="field-label">4.3 Any special kitchen requirements?</div>
+        <div class="field-hint">Commercial-grade equipment? Catering prep? Separate from workspace noise?</div>
+        <textarea name="q4_3" rows="2" placeholder="e.g., Needs to be acoustically separated from the open office..."></textarea>
+      </div>
+    </div>
+  </div>
+
+  <!-- SECTION 5: OUTDOOR -->
+  <div class="section" id="sec-5" data-section="5">
+    <div class="section-header" onclick="toggleSection(this)">
+      <div class="section-number">5</div>
+      <div class="section-title">Outdoor Seating & Exterior Spaces</div>
+      <span class="section-status" id="status-5">0 answered</span>
+      <svg class="section-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 9l6 6 6-6"/></svg>
+    </div>
+    <div class="section-body">
+      <div class="field">
+        <div class="field-label">5.1 Outdoor seating area location?</div>
+        <div class="checkbox-group">
+          <label class="checkbox-item"><input type="checkbox" name="q5_1" value="2nd floor balcony / terrace"><label>Second floor balcony / terrace (connected to glass facade)</label></label>
+          <label class="checkbox-item"><input type="checkbox" name="q5_1" value="Ground-level patio (front)"><label>Ground-level patio (front of building)</label></label>
+          <label class="checkbox-item"><input type="checkbox" name="q5_1" value="Ground-level courtyard"><label>Ground-level courtyard (rear or side)</label></label>
+          <label class="checkbox-item"><input type="checkbox" name="q5_1" value="Rooftop deck"><label>Rooftop deck</label></label>
+          <label class="checkbox-item"><input type="checkbox" name="q5_1" value="Multiple outdoor areas"><label>Multiple outdoor areas</label></label>
+        </div>
+      </div>
+      <div class="field">
+        <div class="field-label">5.2 Outdoor area features?</div>
+        <div class="checkbox-group">
+          <label class="checkbox-item"><input type="checkbox" name="q5_2" value="Covered structure"><label>Covered / shaded structure (pergola, awning, canopy)</label></label>
+          <label class="checkbox-item"><input type="checkbox" name="q5_2" value="Uncovered open-air"><label>Uncovered open-air</label></label>
+          <label class="checkbox-item"><input type="checkbox" name="q5_2" value="Outdoor kitchen / grill"><label>Outdoor kitchen / grill area</label></label>
+          <label class="checkbox-item"><input type="checkbox" name="q5_2" value="Fire pit or fire table"><label>Fire pit or fire table</label></label>
+          <label class="checkbox-item"><input type="checkbox" name="q5_2" value="Landscaping / planters"><label>Landscaping / planters</label></label>
+          <label class="checkbox-item"><input type="checkbox" name="q5_2" value="Outdoor power / charging"><label>Outdoor power / charging stations</label></label>
+          <label class="checkbox-item"><input type="checkbox" name="q5_2" value="Wi-Fi coverage"><label>Wi-Fi coverage</label></label>
+          <label class="checkbox-item"><input type="checkbox" name="q5_2" value="String lights / ambient lighting"><label>String lights / ambient lighting</label></label>
+        </div>
+      </div>
+      <div class="field">
+        <div class="field-label">5.3 Approximate size of outdoor seating area?</div>
+        <div class="field-hint">Number of people it should seat? Approximate square footage?</div>
+        <textarea name="q5_3" rows="2" placeholder="e.g., Seat 15–20 people, ~400 SF..."></textarea>
+      </div>
+      <div class="field">
+        <div class="field-label">5.4 Primary use for outdoor space?</div>
+        <div class="field-hint">Employee breaks? Client meetings? Team collaboration? Events?</div>
+        <textarea name="q5_4" rows="2" placeholder="e.g., Primarily employee breaks and informal team meetings..."></textarea>
+      </div>
+    </div>
+  </div>
+
+  <!-- SECTION 6: GLASS -->
+  <div class="section" id="sec-6" data-section="6">
+    <div class="section-header" onclick="toggleSection(this)">
+      <div class="section-number">6</div>
+      <div class="section-title">Glass, Windows & Natural Light</div>
+      <span class="section-status" id="status-6">0 answered</span>
+      <svg class="section-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 9l6 6 6-6"/></svg>
+    </div>
+    <div class="section-body">
+      <div class="field">
+        <div class="field-label">6.1 Second floor glass facade vision?</div>
+        <div class="field-hint">Key feature of Robert's vision — capture specifics.</div>
+        <div class="checkbox-group">
+          <label class="checkbox-item"><input type="checkbox" name="q6_1" value="Full glass curtain wall"><label>Full glass curtain wall (floor-to-ceiling, one or more sides)</label></label>
+          <label class="checkbox-item"><input type="checkbox" name="q6_1" value="Large window panels with metal framing"><label>Large window panels with metal framing</label></label>
+          <label class="checkbox-item"><input type="checkbox" name="q6_1" value="Storefront-style glazing"><label>Storefront-style glazing</label></label>
+          <label class="checkbox-item"><input type="checkbox" name="q6_1" value="Operable windows"><label>Operable windows (can open for ventilation)</label></label>
+          <label class="checkbox-item"><input type="checkbox" name="q6_1" value="Fixed glass only"><label>Fixed glass only</label></label>
+        </div>
+      </div>
+      <div class="field">
+        <div class="field-label">6.2 Glass treatment / performance?</div>
+        <div class="checkbox-group">
+          <label class="checkbox-item"><input type="checkbox" name="q6_2" value="Low-E coated"><label>Low-E coated (energy efficient, reduces heat gain)</label></label>
+          <label class="checkbox-item"><input type="checkbox" name="q6_2" value="Tinted glass"><label>Tinted glass</label></label>
+          <label class="checkbox-item"><input type="checkbox" name="q6_2" value="Clear / maximum transparency"><label>Clear / maximum transparency</label></label>
+          <label class="checkbox-item"><input type="checkbox" name="q6_2" value="Frosted / privacy glass"><label>Frosted or privacy glass (certain areas)</label></label>
+          <label class="checkbox-item"><input type="checkbox" name="q6_2" value="Electrochromic / smart glass"><label>Electrochromic / smart glass</label></label>
+        </div>
+      </div>
+      <div class="field">
+        <div class="field-label">6.3 First floor window preferences?</div>
+        <div class="field-hint">Same glass treatment as second floor? More industrial (smaller, metal-framed)?</div>
+        <textarea name="q6_3" rows="2" placeholder="e.g., Industrial-style metal-framed windows on first floor..."></textarea>
+      </div>
+      <div class="field">
+        <div class="field-label">6.4 Interior glass use?</div>
+        <div class="checkbox-group">
+          <label class="checkbox-item"><input type="checkbox" name="q6_4" value="Glass office fronts"><label>Glass office fronts / partitions</label></label>
+          <label class="checkbox-item"><input type="checkbox" name="q6_4" value="Glass conference room walls"><label>Glass conference room walls</label></label>
+          <label class="checkbox-item"><input type="checkbox" name="q6_4" value="Interior windows between spaces"><label>Interior windows between spaces</label></label>
+          <label class="checkbox-item"><input type="checkbox" name="q6_4" value="Minimal — prefer solid walls"><label>Minimal — prefer solid walls for privacy</label></label>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- SECTION 7: TECHNOLOGY -->
+  <div class="section" id="sec-7" data-section="7">
+    <div class="section-header" onclick="toggleSection(this)">
+      <div class="section-number">7</div>
+      <div class="section-title">Technology & Building Systems</div>
+      <span class="section-status" id="status-7">0 answered</span>
+      <svg class="section-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 9l6 6 6-6"/></svg>
+    </div>
+    <div class="section-body">
+      <div class="field">
+        <div class="field-label">7.1 IT / data infrastructure?</div>
+        <div class="checkbox-group">
+          <label class="checkbox-item"><input type="checkbox" name="q7_1" value="Server room / IT closet"><label>Server room / IT closet</label></label>
+          <label class="checkbox-item"><input type="checkbox" name="q7_1" value="Structured cabling"><label>Structured cabling throughout</label></label>
+          <label class="checkbox-item"><input type="checkbox" name="q7_1" value="Wi-Fi only"><label>Wi-Fi only (no hardwired data drops)</label></label>
+          <label class="checkbox-item"><input type="checkbox" name="q7_1" value="AV systems"><label>AV systems in conference rooms (screens, video conferencing)</label></label>
+          <label class="checkbox-item"><input type="checkbox" name="q7_1" value="Access control / security"><label>Access control / security system</label></label>
+          <label class="checkbox-item"><input type="checkbox" name="q7_1" value="Security cameras"><label>Security cameras (interior and/or exterior)</label></label>
+        </div>
+      </div>
+      <div class="field">
+        <div class="field-label">7.2 HVAC preferences?</div>
+        <div class="checkbox-group">
+          <label class="checkbox-item"><input type="checkbox" name="q7_2" value="Standard rooftop units"><label>Standard rooftop units</label></label>
+          <label class="checkbox-item"><input type="checkbox" name="q7_2" value="Exposed ductwork"><label>Exposed ductwork (industrial aesthetic)</label></label>
+          <label class="checkbox-item"><input type="checkbox" name="q7_2" value="Concealed ductwork"><label>Concealed ductwork (clean ceiling)</label></label>
+          <label class="checkbox-item"><input type="checkbox" name="q7_2" value="Zoned temperature control"><label>Zoned temperature control</label></label>
+          <label class="checkbox-item"><input type="checkbox" name="q7_2" value="No preference"><label>No preference — defer to engineer</label></label>
+        </div>
+      </div>
+      <div class="field">
+        <div class="field-label">7.3 Any specialized electrical or plumbing needs?</div>
+        <div class="field-hint">High-power equipment? Multiple restrooms per floor? Shower facilities?</div>
+        <textarea name="q7_3" rows="2" placeholder="e.g., Shower room for employees who bike to work..."></textarea>
+      </div>
+    </div>
+  </div>
+
+  <!-- SECTION 8: PARKING & SITE -->
+  <div class="section" id="sec-8" data-section="8">
+    <div class="section-header" onclick="toggleSection(this)">
+      <div class="section-number">8</div>
+      <div class="section-title">Parking & Site Requirements</div>
+      <span class="section-status" id="status-8">0 answered</span>
+      <svg class="section-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 9l6 6 6-6"/></svg>
+    </div>
+    <div class="section-body">
+      <div class="field">
+        <div class="field-label">8.1 How many parking spaces are needed?</div>
+        <div class="field-hint">Employee count + visitor parking + ADA accessible spaces.</div>
+        <textarea name="q8_1" rows="2" placeholder="e.g., 20 employee + 5 visitor + 2 ADA = 27 total..."></textarea>
+      </div>
+      <div class="field">
+        <div class="field-label">8.2 Parking type?</div>
+        <div class="checkbox-group">
+          <label class="checkbox-item"><input type="checkbox" name="q8_2" value="Surface lot"><label>Surface lot (standard)</label></label>
+          <label class="checkbox-item"><input type="checkbox" name="q8_2" value="Covered parking / carport"><label>Covered parking / carport</label></label>
+          <label class="checkbox-item"><input type="checkbox" name="q8_2" value="EV charging stations"><label>EV charging stations</label></label>
+        </div>
+      </div>
+      <div class="field">
+        <div class="field-label">8.3 Signage requirements?</div>
+        <div class="field-hint">Monument sign? Building-mounted? Illuminated? Branding requirements?</div>
+        <textarea name="q8_3" rows="2" placeholder="e.g., Illuminated monument sign at street, building-mounted logo..."></textarea>
+      </div>
+      <div class="field">
+        <div class="field-label">8.4 Landscaping preferences?</div>
+        <div class="field-hint">Drought-tolerant? Native Texas? Manicured? Low-maintenance?</div>
+        <textarea name="q8_4" rows="2" placeholder="e.g., Native Texas drought-tolerant, low-maintenance..."></textarea>
+      </div>
+      <div class="field">
+        <div class="field-label">8.5 Any site-specific constraints or features?</div>
+        <div class="field-hint">Easements, setbacks, detention requirements, existing trees to preserve?</div>
+        <textarea name="q8_5" rows="2" placeholder="e.g., 25 ft setback from road, existing oak trees along south side..."></textarea>
+      </div>
+    </div>
+  </div>
+
+  <!-- SECTION 9: DESIGN INSPIRATION -->
+  <div class="section" id="sec-9" data-section="9">
+    <div class="section-header" onclick="toggleSection(this)">
+      <div class="section-number">9</div>
+      <div class="section-title">Design Inspiration & Examples</div>
+      <span class="section-status" id="status-9">0 answered</span>
+      <svg class="section-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 9l6 6 6-6"/></svg>
+    </div>
+    <div class="section-body">
+      <div class="field">
+        <div class="field-label">9.1 Existing buildings or offices you admire?</div>
+        <div class="field-hint">Specific buildings, companies, or locations that capture your vision. Include photos if available.</div>
+        <textarea name="q9_1" rows="4" placeholder="e.g., WeWork offices in Dallas, the modern industrial lofts in Deep Ellum..."></textarea>
+      </div>
+      <div class="field">
+        <div class="field-label">9.2 What do you like about those examples?</div>
+        <div class="field-hint">Materials? Layout? Vibe? Specific features?</div>
+        <textarea name="q9_2" rows="3" placeholder="e.g., Open floor plans, exposed brick, lots of natural light, steel accents..."></textarea>
+      </div>
+      <div class="field">
+        <div class="field-label">9.3 What do you NOT want?</div>
+        <div class="field-hint">Styles, materials, or layouts to avoid.</div>
+        <textarea name="q9_3" rows="3" placeholder="e.g., No cubicles, no beige corporate feel, no fluorescent lighting..."></textarea>
+      </div>
+      <div class="field">
+        <div class="field-label">9.4 Any brand identity elements to incorporate?</div>
+        <div class="field-hint">Earth Basics colors, logo, brand values reflected in the design?</div>
+        <textarea name="q9_4" rows="2" placeholder="e.g., Earth Basics green/earth-tone palette, sustainability theme..."></textarea>
+      </div>
+      <div class="field">
+        <div class="field-label">9.5 Pinterest board, mood board, or reference images?</div>
+        <div class="field-hint">Links or descriptions of visual references.</div>
+        <textarea name="q9_5" rows="2" placeholder="Paste links to Pinterest boards, Houzz collections, or describe references..."></textarea>
+      </div>
+    </div>
+  </div>
+
+  <!-- SECTION 10: BUDGET & TIMELINE -->
+  <div class="section" id="sec-10" data-section="10">
+    <div class="section-header" onclick="toggleSection(this)">
+      <div class="section-number">10</div>
+      <div class="section-title">Budget & Timeline</div>
+      <span class="section-status" id="status-10">0 answered</span>
+      <svg class="section-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 9l6 6 6-6"/></svg>
+    </div>
+    <div class="section-body">
+      <div class="field">
+        <div class="field-label">10.1 Overall project budget range?</div>
+        <div class="field-hint">Ballpark range for total project cost (land + design + construction).</div>
+        <textarea name="q10_1" rows="2" placeholder="e.g., $1.2M – $1.8M total project cost..."></textarea>
+      </div>
+      <div class="field">
+        <div class="field-label">10.2 Has the property / land already been acquired?</div>
+        <div class="field-hint">Owned, under contract, or still searching?</div>
+        <input type="text" name="q10_2" placeholder="e.g., Under contract, closing next month...">
+      </div>
+      <div class="field">
+        <div class="field-label">10.3 Target date to begin construction?</div>
+        <input type="text" name="q10_3" placeholder="e.g., Q3 2026, September 2026...">
+      </div>
+      <div class="field">
+        <div class="field-label">10.4 Target date for occupancy / move-in?</div>
+        <input type="text" name="q10_4" placeholder="e.g., Q2 2027, Spring 2027...">
+      </div>
+      <div class="field">
+        <div class="field-label">10.5 Financing approach?</div>
+        <div class="checkbox-group">
+          <label class="checkbox-item"><input type="checkbox" name="q10_5" value="Cash / self-funded"><label>Cash / self-funded</label></label>
+          <label class="checkbox-item"><input type="checkbox" name="q10_5" value="SBA loan"><label>SBA loan</label></label>
+          <label class="checkbox-item"><input type="checkbox" name="q10_5" value="Conventional commercial loan"><label>Conventional commercial loan</label></label>
+          <label class="checkbox-item"><input type="checkbox" name="q10_5" value="Construction-to-permanent loan"><label>Construction-to-permanent loan</label></label>
+          <label class="checkbox-item"><input type="checkbox" name="q10_5" value="Undecided"><label>Undecided — need guidance</label></label>
+        </div>
+      </div>
+      <div class="field">
+        <div class="field-label">10.6 Any phasing considerations?</div>
+        <div class="field-hint">Build all at once? Shell now and finish later? Future expansion plans?</div>
+        <textarea name="q10_6" rows="2" placeholder="e.g., Build everything at once, but design for future 2,000 SF expansion..."></textarea>
+      </div>
+    </div>
+  </div>
+
+  <!-- SECTION 11: ADDITIONAL NOTES -->
+  <div class="section" id="sec-11" data-section="11">
+    <div class="section-header" onclick="toggleSection(this)">
+      <div class="section-number">11</div>
+      <div class="section-title">Additional Notes & Special Requests</div>
+      <span class="section-status" id="status-11">0 answered</span>
+      <svg class="section-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 9l6 6 6-6"/></svg>
+    </div>
+    <div class="section-body">
+      <div class="field">
+        <div class="field-label">11.1 Anything else important for the design team to know?</div>
+        <textarea name="q11_1" rows="5" placeholder="Any special requirements, concerns, must-haves, or nice-to-haves not covered above..."></textarea>
+      </div>
+      <div class="field">
+        <div class="field-label">11.2 Questions for the design / development team?</div>
+        <textarea name="q11_2" rows="4" placeholder="Anything you'd like us to address, clarify, or research for you..."></textarea>
+      </div>
+    </div>
+  </div>
+
+  </form>
+
+  <!-- SUBMIT -->
+  <div class="submit-section">
+    <h3>Ready to Submit?</h3>
+    <p>Your responses are saved locally in your browser as you go. When you're ready, submit to send your responses to the Chokas PMD design team.</p>
+    <div class="btn-row">
+      <button class="btn btn-primary" onclick="submitForm()" type="button">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 2L11 13"/><path d="M22 2L15 22L11 13L2 9L22 2Z"/></svg>
+        Submit to Design Team
+      </button>
+      <button class="btn btn-secondary" onclick="printForm()" type="button">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 9V2h12v7"/><path d="M6 18H4a2 2 0 01-2-2v-5a2 2 0 012-2h16a2 2 0 012 2v5a2 2 0 01-2 2h-2"/><rect x="6" y="14" width="12" height="8"/></svg>
+        Print / Save PDF
+      </button>
+      <button class="btn btn-secondary" onclick="clearForm()" type="button">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 6h18"/><path d="M19 6v14a2 2 0 01-2 2H7a2 2 0 01-2-2V6m3 0V4a2 2 0 012-2h4a2 2 0 012 2v2"/></svg>
+        Clear All
+      </button>
+    </div>
+  </div>
+
+  <div class="footer">
+    <p>Prepared by <strong>Chokas PMD Group LLC</strong> &mdash; Property Management & Construction</p>
+    <p style="margin-top: 0.25rem;">Questions? Contact <a href="mailto:info@chokaspmd.com">info@chokaspmd.com</a></p>
+  </div>
+
+</main>
+
+<!-- SAVE INDICATOR -->
+<div class="save-indicator" id="saveIndicator">Saved</div>
+
+<!-- TOAST -->
+<div class="toast" id="toast"></div>
+
+<script>
+// ===== LOCAL STORAGE PERSISTENCE =====
+const STORAGE_KEY = 'pecoy_design_checklist';
+
+function saveForm() {
+  const form = document.getElementById('checklist');
+  const data = {};
+
+  // Save text inputs and textareas
+  form.querySelectorAll('input[type="text"], input[type="email"], input[type="number"], input[type="date"], textarea, select').forEach(el => {
+    if (el.name && el.value) data[el.name] = el.value;
+  });
+
+  // Save checkboxes
+  form.querySelectorAll('input[type="checkbox"]').forEach(el => {
+    if (el.checked && el.name) {
+      if (!data[el.name]) data[el.name] = [];
+      data[el.name].push(el.value);
+    }
+  });
+
+  data._timestamp = new Date().toISOString();
+  localStorage.setItem(STORAGE_KEY, JSON.stringify(data));
+
+  // Show save indicator
+  const ind = document.getElementById('saveIndicator');
+  ind.textContent = 'Saved ' + new Date().toLocaleTimeString();
+  ind.classList.add('visible');
+  setTimeout(() => ind.classList.remove('visible'), 2000);
+
+  updateProgress();
+}
+
+function loadForm() {
+  const raw = localStorage.getItem(STORAGE_KEY);
+  if (!raw) return;
+  const data = JSON.parse(raw);
+  const form = document.getElementById('checklist');
+
+  // Restore text inputs
+  form.querySelectorAll('input[type="text"], input[type="email"], input[type="number"], input[type="date"], textarea, select').forEach(el => {
+    if (el.name && data[el.name]) el.value = data[el.name];
+  });
+
+  // Restore checkboxes
+  form.querySelectorAll('input[type="checkbox"]').forEach(el => {
+    if (el.name && data[el.name] && Array.isArray(data[el.name])) {
+      el.checked = data[el.name].includes(el.value);
+    }
+  });
+
+  updateProgress();
+}
+
+// Auto-save on input
+document.addEventListener('input', debounce(saveForm, 500));
+document.addEventListener('change', saveForm);
+
+function debounce(fn, ms) {
+  let timer;
+  return function(...args) { clearTimeout(timer); timer = setTimeout(() => fn.apply(this, args), ms); };
+}
+
+// ===== PROGRESS TRACKING =====
+function updateProgress() {
+  const form = document.getElementById('checklist');
+  const sections = form.querySelectorAll('.section');
+  let totalFields = 0;
+  let answeredFields = 0;
+
+  sections.forEach(sec => {
+    const secNum = sec.dataset.section;
+    let secTotal = 0;
+    let secAnswered = 0;
+
+    // Count fields in this section
+    const fields = sec.querySelectorAll('.field');
+    fields.forEach(field => {
+      secTotal++;
+      const textInputs = field.querySelectorAll('input[type="text"], textarea');
+      const checkboxes = field.querySelectorAll('input[type="checkbox"]');
+      let hasAnswer = false;
+
+      textInputs.forEach(inp => { if (inp.value.trim() && !inp.name.includes('_other') && !inp.name.includes('_combo') && !inp.name.includes('_seats')) hasAnswer = true; });
+      checkboxes.forEach(cb => { if (cb.checked) hasAnswer = true; });
+
+      // For fields that only have "other" inputs, check those too
+      if (!hasAnswer && textInputs.length > 0 && checkboxes.length === 0) {
+        textInputs.forEach(inp => { if (inp.value.trim()) hasAnswer = true; });
+      }
+
+      if (hasAnswer) secAnswered++;
+    });
+
+    totalFields += secTotal;
+    answeredFields += secAnswered;
+
+    // Update section status
+    const status = document.getElementById(`status-${secNum}`);
+    if (status) {
+      status.textContent = `${secAnswered}/${secTotal} answered`;
+      status.classList.toggle('has-answers', secAnswered > 0);
+    }
+  });
+
+  const pct = totalFields > 0 ? Math.round((answeredFields / totalFields) * 100) : 0;
+  document.getElementById('progressFill').style.width = pct + '%';
+  document.getElementById('progressText').textContent = pct + '% Complete (' + answeredFields + '/' + totalFields + ' questions)';
+
+  // Update nav dots
+  updateNavDots();
+}
+
+// ===== SECTION TOGGLE =====
+function toggleSection(header) {
+  header.parentElement.classList.toggle('collapsed');
+}
+
+// ===== NAV SIDEBAR =====
+function buildNav() {
+  const nav = document.getElementById('navSidebar');
+  const labels = [
+    'Building Program', 'Ceiling Heights', 'Design Finishes', 'Kitchen & Break',
+    'Outdoor Spaces', 'Glass & Windows', 'Technology', 'Parking & Site',
+    'Design Inspiration', 'Budget & Timeline', 'Additional Notes'
+  ];
+  labels.forEach((label, i) => {
+    const dot = document.createElement('div');
+    dot.className = 'nav-dot';
+    dot.dataset.label = label;
+    dot.dataset.section = i + 1;
+    dot.onclick = () => document.getElementById(`sec-${i + 1}`).scrollIntoView({ behavior: 'smooth', block: 'start' });
+    nav.appendChild(dot);
+  });
+}
+
+function updateNavDots() {
+  document.querySelectorAll('.nav-dot').forEach(dot => {
+    const secNum = dot.dataset.section;
+    const status = document.getElementById(`status-${secNum}`);
+    if (status && status.classList.contains('has-answers')) {
+      dot.style.background = 'var(--success)';
+      dot.style.borderColor = 'var(--success)';
+    }
+  });
+}
+
+// Highlight active section on scroll
+const observer = new IntersectionObserver(entries => {
+  entries.forEach(entry => {
+    if (entry.isIntersecting) {
+      const secNum = entry.target.dataset.section;
+      document.querySelectorAll('.nav-dot').forEach(d => d.classList.remove('active'));
+      const dot = document.querySelector(`.nav-dot[data-section="${secNum}"]`);
+      if (dot) dot.classList.add('active');
+    }
+  });
+}, { threshold: 0.3 });
+document.querySelectorAll('.section').forEach(sec => observer.observe(sec));
+
+// ===== SUBMIT =====
+function submitForm() {
+  const form = document.getElementById('checklist');
+  const data = {};
+
+  form.querySelectorAll('input[type="text"], textarea').forEach(el => {
+    if (el.name && el.value.trim()) data[el.name] = el.value.trim();
+  });
+  form.querySelectorAll('input[type="checkbox"]:checked').forEach(el => {
+    if (!data[el.name]) data[el.name] = [];
+    if (Array.isArray(data[el.name])) data[el.name].push(el.value);
+    else data[el.name] = [data[el.name], el.value];
+  });
+
+  // Build email body
+  const lines = [];
+  lines.push('DESIGN INTAKE CHECKLIST — EARTH BASICS / ROBERT PECOY');
+  lines.push('Grand Prairie, TX — ' + new Date().toLocaleDateString());
+  lines.push('');
+
+  const sectionNames = {
+    q1: 'BUILDING PROGRAM', q2: 'CEILING HEIGHTS', q3: 'DESIGN FINISHES',
+    q4: 'KITCHEN & BREAK AREA', q5: 'OUTDOOR SPACES', q6: 'GLASS & WINDOWS',
+    q7: 'TECHNOLOGY', q8: 'PARKING & SITE', q9: 'DESIGN INSPIRATION',
+    q10: 'BUDGET & TIMELINE', q11: 'ADDITIONAL NOTES'
+  };
+
+  let currentSection = '';
+  Object.keys(data).sort().forEach(key => {
+    if (key === '_timestamp') return;
+    const secKey = key.replace(/_\d+.*/, '');
+    if (sectionNames[secKey] && sectionNames[secKey] !== currentSection) {
+      currentSection = sectionNames[secKey];
+      lines.push('--- ' + currentSection + ' ---');
+    }
+    const val = Array.isArray(data[key]) ? data[key].join(', ') : data[key];
+    lines.push(key.toUpperCase() + ': ' + val);
+  });
+
+  const body = lines.join('\n');
+  const subject = encodeURIComponent('Design Intake Checklist — Earth Basics / Robert PeCoy');
+  const mailto = `mailto:info@chokaspmd.com?subject=${subject}&body=${encodeURIComponent(body)}`;
+
+  window.location.href = mailto;
+  showToast('Opening email client with your responses...', 'success');
+}
+
+function printForm() {
+  // Expand all sections before printing
+  document.querySelectorAll('.section.collapsed').forEach(s => s.classList.remove('collapsed'));
+  setTimeout(() => window.print(), 100);
+}
+
+function clearForm() {
+  if (!confirm('Are you sure you want to clear all responses? This cannot be undone.')) return;
+  localStorage.removeItem(STORAGE_KEY);
+  document.getElementById('checklist').querySelectorAll('input, textarea, select').forEach(el => {
+    if (el.type === 'checkbox') el.checked = false;
+    else el.value = '';
+  });
+  updateProgress();
+  showToast('All responses cleared.', '');
+}
+
+// ===== TOAST =====
+function showToast(msg, type) {
+  const t = document.getElementById('toast');
+  t.textContent = msg;
+  t.className = 'toast show' + (type ? ' ' + type : '');
+  setTimeout(() => t.className = 'toast', 3500);
+}
+
+// ===== INIT =====
+buildNav();
+loadForm();
+updateProgress();
+</script>
+
+</body>
+</html>
